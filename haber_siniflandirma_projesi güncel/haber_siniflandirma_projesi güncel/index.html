@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Haber Başlığı Sınıflandırma</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <main class="container">
+      <header class="hero">
+        <div class="hero__top">
+          <div class="logo">📰</div>
+          <div>
+            <h1>Haber Başlığı Sınıflandırma</h1>
+            <p>Naive Bayes + TF‑IDF ile 7 kategori: siyaset, dunya, ekonomi, kultur, saglik, spor, teknoloji</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Başlık Gir</h2>
+          <p class="muted">Bir haber başlığı yaz; model kategori ve olasılık dağılımını gösterecek.</p>
+
+          <textarea id="title" rows="5" placeholder="Örn: Merkez Bankası faiz kararını açıkladı, piyasalar hareketlendi"></textarea>
+
+          <div class="actions">
+            <button id="predict" class="btn btn--primary">Tahmin Et</button>
+            <button id="demo" class="btn">Demo</button>
+            <button id="clear" class="btn btn--ghost">Temizle</button>
+          </div>
+
+          <div class="tips">
+            <div class="tip">
+              <div class="dot"></div>
+              <div>
+                <div class="tip__title">İpucu</div>
+                <div class="muted">Olasılıklar, kararsız vakaları hızlıca görmeni sağlar.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Sonuç</h2>
+
+          <div id="status" class="status status--info">Başlık girip “Tahmin Et”e bas.</div>
+
+          <div id="result" class="result hidden">
+            <div class="result__row">
+              <div class="muted">Tahmin</div>
+              <div id="badge" class="badge">-</div>
+            </div>
+
+            <div class="result__row">
+              <div class="muted">Güven</div>
+              <div class="confidence">
+                <div class="confidence__bar"><div id="confFill" class="confidence__fill"></div></div>
+                <div id="confText" class="confidence__text">-</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <div class="muted" style="margin-bottom: 8px;">Olasılıklar</div>
+            <div id="probs" class="probs"></div>
+
+            <details class="details">
+              <summary>Ön işleme çıktısı (debug)</summary>
+              <pre id="processed" class="pre"></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer muted">
+        <span>Yerel çalışır • Model dosyaları: <code>naive_bayes_model.pkl</code>, <code>tfidf_vectorizer.pkl</code></span>
+      </footer>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
+

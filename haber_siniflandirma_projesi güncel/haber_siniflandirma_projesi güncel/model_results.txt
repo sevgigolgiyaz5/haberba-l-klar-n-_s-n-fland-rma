@@ -1,0 +1,20 @@
+Haber Başlıkları Konu Sınıflandırma Projesi Sonuçları
+===================================================
+
+Kullanılan Model: Multinomial Naive Bayes
+Doğruluk Oranı (Accuracy): 0.8918
+
+Sınıflandırma Raporu:
+              precision    recall  f1-score   support
+
+       dunya       0.86      0.86      0.86       140
+     ekonomi       0.87      0.83      0.85       140
+      kultur       0.88      0.93      0.90       140
+      saglik       0.91      0.96      0.93       140
+     siyaset       0.82      0.90      0.86       140
+        spor       0.99      0.91      0.95       140
+   teknoloji       0.92      0.86      0.89       140
+
+    accuracy                           0.89       980
+   macro avg       0.89      0.89      0.89       980
+weighted avg       0.89      0.89      0.89       980
